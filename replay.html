@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Instant Replay</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<main class="replay-page">
+
+    <div class="replay-card">
+
+        <div class="replay-label">
+            INSTANT REPLAY
+        </div>
+
+        <h1 id="replayTitle">
+            วิเคราะห์คำตัดสิน
+        </h1>
+
+
+        <!-- IMAGE -->
+
+        <div class="replay-image-box">
+
+            <img
+                id="replayImage"
+                src=""
+                alt="Replay">
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            id="replayResult"
+            class="replay-result">
+
+        </div>
+
+
+        <!-- ANSWER -->
+
+        <div class="replay-answer">
+
+            <div>
+
+                <span>
+                    คำตอบของคุณ
+                </span>
+
+                <strong id="userAnswer">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    คำตอบที่ถูก
+                </span>
+
+                <strong id="correctAnswer">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPLANATION -->
+
+        <div class="explanation-box">
+
+            <div class="explanation-title">
+
+                📖 EXPLANATION
+
+            </div>
+
+            <p id="explanation">
+                -
+            </p>
+
+        </div>
+
+
+        <button
+            class="replay-next"
+            onclick="nextReplay()">
+
+            NEXT →
+
+        </button>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const answers =
+    JSON.parse(
+        localStorage.getItem(
+            "muaythaiAnswers"
+        ) || "[]"
+    );
+
+
+const questions = [
+
+    {
+        image: "media/q01.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "พิจารณาจากลักษณะการปะทะ ตำแหน่งของร่างกาย และการกระทำของนักมวยในจังหวะดังกล่าว"
+    },
+
+    {
+        image: "media/q02.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "ผู้ตัดสินต้องพิจารณาเทคนิคที่ใช้และตำแหน่งของการปะทะว่าขัดต่อกติกาหรือไม่"
+    },
+
+    {
+        image: "media/q03.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 0,
+        explanation:
+        "จังหวะนี้ต้องพิจารณาการกระทำของนักมวยอย่างละเอียดก่อนตัดสิน"
+    },
+
+    {
+        image: "media/q04.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "การตัดสินต้องพิจารณาจากเหตุการณ์จริง ณ จุดสัมผัสและพฤติกรรมของนักมวย"
+    },
+
+    {
+        image: "media/q05.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 0,
+        explanation:
+        "ผู้ตัดสินต้องตรวจสอบว่าการกระทำดังกล่าวอยู่ในขอบเขตของกติกาหรือไม่"
+    },
+
+    {
+        image: "media/q06.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "ต้องพิจารณาคำสั่งของผู้ตัดสินและการตอบสนองของนักมวยในจังหวะนั้น"
+    },
+
+    {
+        image: "media/q07.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 0,
+        explanation:
+        "ผู้ตัดสินต้องพิจารณาเวลาและสถานการณ์ของการแข่งขันในขณะเกิดเหตุ"
+    },
+
+    {
+        image: "media/q08.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 0,
+        explanation:
+        "หากนักมวยไม่ปฏิบัติตามคำสั่งของผู้ตัดสิน อาจต้องมีการพิจารณาตามกติกา"
+    },
+
+    {
+        image: "media/q09.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "ผู้ตัดสินต้องประเมินสถานการณ์อย่างใกล้ชิดและให้การแข่งขันดำเนินต่ออย่างปลอดภัย"
+    },
+
+    {
+        image: "media/q10.png",
+        options: ["ฟาวล์", "ไม่ฟาวล์"],
+        correct: 1,
+        explanation:
+        "การตัดสินต้องอาศัยการสังเกตตำแหน่ง การกระทำ และบริบทของเหตุการณ์ทั้งหมด"
+    }
+
+];
+
+
+let currentReplay = 0;
+
+
+// หา "ข้อที่ตอบผิด"
+
+const wrongAnswers =
+    answers.filter(
+        answer => !answer.correct
+    );
+
+
+// ถ้าไม่มีข้อผิด
+
+if (wrongAnswers.length === 0) {
+
+    document.getElementById(
+        "replayTitle"
+    ).textContent =
+        "🎉 ยอดเยี่ยม! คุณตอบถูกทุกข้อ";
+
+    document.getElementById(
+        "replayImage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "replayResult"
+    ).textContent =
+        "ไม่มีข้อที่ต้องทบทวน";
+
+    document.getElementById(
+        "replayResult"
+    ).className =
+        "replay-result correct";
+
+    document.getElementById(
+        "userAnswer"
+    ).textContent =
+        "ถูกทุกข้อ";
+
+    document.getElementById(
+        "correctAnswer"
+    ).textContent =
+        "ยอดเยี่ยม";
+
+    document.getElementById(
+        "explanation"
+    ).textContent =
+        "คุณสามารถตัดสินสถานการณ์ได้อย่างแม่นยำ";
+
+    document.querySelector(
+        ".replay-next"
+    ).textContent =
+        "VIEW RESULT →";
+
+} else {
+
+    loadReplay();
+
+}
+
+
+function loadReplay() {
+
+    const record =
+        wrongAnswers[currentReplay];
+
+    const q =
+        questions[record.question];
+
+
+    document.getElementById(
+        "replayImage"
+    ).src =
+        q.image;
+
+
+    document.getElementById(
+        "replayTitle"
+    ).textContent =
+        `ข้อ ${record.question + 1} — ทบทวนคำตัดสิน`;
+
+
+    document.getElementById(
+        "userAnswer"
+    ).textContent =
+        record.answer === -1
+        ? "หมดเวลา"
+        : q.options[record.answer];
+
+
+    document.getElementById(
+        "correctAnswer"
+    ).textContent =
+        q.options[q.correct];
+
+
+    document.getElementById(
+        "replayResult"
+    ).textContent =
+        "✕ คำตอบไม่ถูกต้อง";
+
+
+    document.getElementById(
+        "replayResult"
+    ).className =
+        "replay-result wrong";
+
+
+    document.getElementById(
+        "explanation"
+    ).textContent =
+        q.explanation;
+
+}
+
+
+function nextReplay() {
+
+    currentReplay++;
+
+
+    if (
+        currentReplay >=
+        wrongAnswers.length
+    ) {
+
+        window.location.href =
+            "result.html";
+
+        return;
+
+    }
+
+
+    loadReplay();
+
+}
+
+</script>
+
+</body>
+
+</html>

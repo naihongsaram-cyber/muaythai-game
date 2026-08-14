@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Referee Decision Challenge - Muay Thai
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         LANDING PAGE
+    ========================== -->
+
+    <main class="landing">
+
+        <!-- Background -->
+        <div class="background-overlay"></div>
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+
+            <div class="mini-logo">
+                🥊 MUAY THAI
+            </div>
+
+            <div class="top-buttons">
+
+                <button
+                    class="icon-button"
+                    id="soundButton">
+                    🔊
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="settingsButton">
+                    ⚙️
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <div class="eyebrow">
+                    PHYSICAL EDUCATION GAME
+                </div>
+
+                <h1>
+                    REFEREE
+                    <span>DECISION</span>
+                    CHALLENGE
+                </h1>
+
+                <h2>
+                    MUAY THAI
+                </h2>
+
+                <p>
+                    ตัดสินให้แม่น
+                    <strong>ภายใน 5 วินาที</strong>
+                </p>
+
+
+                <!-- Start -->
+                <button
+                    class="start-button"
+                    id="startButton">
+
+                    <span class="start-icon">
+                        ▶
+                    </span>
+
+                    START GAME
+
+                </button>
+
+
+                <!-- Tutorial -->
+                <button
+                    class="tutorial-button"
+                    id="tutorialButton">
+
+                    HOW TO PLAY
+
+                </button>
+
+            </div>
+
+
+            <!-- Fighter Illustration -->
+            <div class="fighters">
+
+                <div class="fighter fighter-red">
+                    🥊
+                </div>
+
+                <div class="vs">
+                    VS
+                </div>
+
+                <div class="fighter fighter-blue">
+                    🥊
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Information -->
+        <section class="bottom-panel">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏆
+                </div>
+
+                <div>
+                    <small>
+                        HIGH SCORE
+                    </small>
+
+                    <strong id="highScore">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⏱️
+                </div>
+
+                <div>
+                    <small>
+                        DECISION TIME
+                    </small>
+
+                    <strong>
+                        5 SEC
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ❤️
+                </div>
+
+                <div>
+                    <small>
+                        STARTING HP
+                    </small>
+
+                    <strong>
+                        3
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            PHYSICAL EDUCATION
+            •
+            MUAY THAI
+            •
+            REFEREE TRAINING
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================
+         TUTORIAL MODAL
+    ========================== -->
+
+    <div
+        class="modal"
+        id="tutorialModal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-button"
+                id="closeTutorial">
+
+                ✕
+
+            </button>
+
+            <h2>
+                HOW TO PLAY
+            </h2>
+
+            <div class="tutorial-step">
+
+                <span>01</span>
+
+                <div>
+                    <strong>WATCH</strong>
+                    <p>
+                        ดูเหตุการณ์การแข่งขันมวยไทย
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="tutorial-step">
+
+                <span>02</span>
+
+                <div>
+                    <strong>DECIDE</strong>
+                    <p>
+                        เลือกคำตัดสินที่ถูกต้อง
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="tutorial-step">
+
+                <span>03</span>
+
+                <div>
+                    <strong>BE FAST</strong>
+                    <p>
+                        ตัดสินใจภายใน 5 วินาที
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="tutorial-step">
+
+                <span>04</span>
+
+                <div>
+                    <strong>MASTER THE RULES</strong>
+                    <p>
+                        เรียนรู้จาก Replay และคำอธิบายกติกา
+                    </p>
+                </div>
+
+            </div>
+
+
+            <button
+                class="modal-start"
+                id="modalStart">
+
+                START CHALLENGE
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="game.js"></script>
+<script>
+document.getElementById("startButton").addEventListener("click", function() {
+    window.location.href = "gameplay.html";
+});
+</script>
+</body>
+
+</html>

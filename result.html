@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Result - Referee Decision Challenge</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<main class="result-page">
+
+    <div class="result-card">
+
+        <div class="result-icon">
+            🏆
+        </div>
+
+        <div class="result-label">
+            GAME RESULT
+        </div>
+
+        <h1>
+            การตัดสินสิ้นสุดลงแล้ว
+        </h1>
+
+        <div class="result-score">
+            <span id="finalScore">0</span>
+            <small>POINTS</small>
+        </div>
+
+        <div class="result-stats">
+
+            <div>
+                <strong id="accuracy">0%</strong>
+                <span>ACCURACY</span>
+            </div>
+
+            <div>
+                <strong id="finalCombo">×0</strong>
+                <span>MAX COMBO</span>
+            </div>
+
+            <div>
+                <strong id="highScore">0</strong>
+                <span>HIGH SCORE</span>
+            </div>
+
+        </div>
+
+        <div class="expertise">
+
+            <span>ระดับความเชี่ยวชาญ</span>
+
+            <strong id="rank">
+                ผู้ตัดสินฝึกหัด
+            </strong>
+
+        </div>
+
+        <button
+            class="result-button"
+            onclick="playAgain()">
+
+            🔄 เล่นอีกครั้ง
+
+        </button>
+<button
+    class="result-button secondary"
+    onclick="reviewMistakes()">
+
+    🔍 ทบทวนข้อที่ตอบผิด
+
+</button>
+        <button
+            class="result-button secondary"
+            onclick="goHome()">
+
+            🏠 กลับหน้าหลัก
+
+        </button>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const score =
+    Number(
+        localStorage.getItem(
+            "muaythaiLastScore"
+        )
+    ) || 0;
+
+const combo =
+    Number(
+        localStorage.getItem(
+            "muaythaiMaxCombo"
+        )
+    ) || 0;
+
+const highScore =
+    Number(
+        localStorage.getItem(
+            "muaythaiHighScore"
+        )
+    ) || 0;
+
+const answers =
+    JSON.parse(
+        localStorage.getItem(
+            "muaythaiAnswers"
+        ) || "[]"
+    );
+
+
+const correct =
+    answers.filter(
+        a => a.correct
+    ).length;
+
+
+const accuracy =
+    answers.length
+        ? Math.round(
+            correct /
+            answers.length *
+            100
+        )
+        : 0;
+
+
+document.getElementById(
+    "finalScore"
+).textContent = score;
+
+
+document.getElementById(
+    "finalCombo"
+).textContent =
+    `×${combo}`;
+
+
+document.getElementById(
+    "highScore"
+).textContent =
+    highScore;
+
+
+document.getElementById(
+    "accuracy"
+).textContent =
+    `${accuracy}%`;
+
+
+// RANK
+
+let rank = "ผู้ตัดสินฝึกหัด";
+
+if (accuracy >= 90) {
+
+    rank =
+        "🏆 ผู้ตัดสินระดับนานาชาติ";
+
+} else if (accuracy >= 75) {
+
+    rank =
+        "🥇 ผู้ตัดสินมืออาชีพ";
+
+} else if (accuracy >= 60) {
+
+    rank =
+        "🥈 ผู้ช่วยผู้ตัดสิน";
+
+} else {
+
+    rank =
+        "📘 ผู้ตัดสินฝึกหัด";
+}
+
+
+document.getElementById(
+    "rank"
+).textContent = rank;
+
+
+// PLAY AGAIN
+
+function playAgain() {
+
+    window.location.href =
+        "gameplay.html";
+}
+function reviewMistakes() {
+
+    window.location.href =
+        "replay.html";
+}
+
+// HOME
+
+function goHome() {
+
+    window.location.href =
+        "index.html";
+}
+
+</script>
+
+</body>
+
+</html>
