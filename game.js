@@ -5,7 +5,7 @@
 const questions = [
 
     {
-        image: "media/q01.png",
+        image: "q01.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -13,7 +13,7 @@ const questions = [
     },
 
     {
-        image: "media/q02.png",
+        image: "q02.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -21,7 +21,7 @@ const questions = [
     },
 
     {
-        image: "media/q03.png",
+        image: "q03.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -29,7 +29,7 @@ const questions = [
     },
 
     {
-        image: "media/q04.png",
+        image: "q04.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -37,7 +37,7 @@ const questions = [
     },
 
     {
-        image: "media/q05.png",
+        image: "q05.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 0,
@@ -45,7 +45,7 @@ const questions = [
     },
 
     {
-        image: "media/q06.png",
+        image: "q06.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -53,7 +53,7 @@ const questions = [
     },
 
     {
-        image: "media/q07.png",
+        image: "q07.png",
         question: "มีเรื่องในระหว่างหลังการแข่งขัน คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 0,
@@ -61,7 +61,7 @@ const questions = [
     },
 
     {
-        image: "media/q08.png",
+        image: "q08.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 1,
@@ -69,7 +69,7 @@ const questions = [
     },
 
     {
-        image: "media/q09.png",
+        image: "q09.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 0,
@@ -77,7 +77,7 @@ const questions = [
     },
 
     {
-        image: "media/q10.png",
+        image: "q10.png",
         question: "คุณจะตัดสินเหตุการณ์นี้อย่างไร?",
         options: ["ฟาวล์", "ไม่ฟาวล์"],
         correct: 0,
